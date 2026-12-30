@@ -73,6 +73,8 @@ const omer=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebre
   if(k<1||k>49)return'';const m=['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];return` · ${k} לעומר, ${m[(k-1)%7]} שב${m[Math.floor((k-1)/7)]}`};
 let days=null,view='paper',shown=null;
 const link=u=>/^https?:\/\//.test(u)?u:null;
+// כתבה שהכותרת המקורית שלה לא בעברית מקבלת גם קישור לתרגום של גוגל
+const trans=i=>link(i.url)&&!/[א-ת]/.test(i.original||'')?el('a',{class:'btn',href:'https://translate.google.com/translate?sl=auto&tl=iw&u='+encodeURIComponent(i.url),target:'_blank',rel:'noopener',text:'לקרוא בתרגום לעברית'}):null;
 const saveBtn=(i,date)=>{const b=el('button',{});const draw=()=>b.textContent=lib.saved.some(x=>x.url===i.url)?'בספרייה, להסיר':'לשמור לספרייה';b.onclick=()=>{const n=lib.saved.findIndex(x=>x.url===i.url);n<0?lib.saved.unshift({...i,date}):lib.saved.splice(n,1);store();draw()};draw();return b};
 const state=(h,p,...k)=>main.replaceChildren(el('div',{class:'state'},el('h2',{text:h}),el('p',{text:p}),...k));
 const runBtn=t=>el('a',{class:'btn',href:run,target:'_blank',rel:'noopener',text:t});
@@ -82,7 +84,7 @@ function paper(e){
   e.items.forEach((i,n)=>g.append(el('article',{class:n?null:'lead'},
     el('p',{class:'kick'},KIND[i.type]||'',el('span',{text:' · '+i.domain})),el('h2',{text:i.title}),el('p',{class:'sum',text:i.summary}),el('p',{class:'spark',text:i.spark}),
     el('p',{class:'src'},el('bdi',{text:i.source}),': ',el('bdi',{text:i.original})),
-    el('div',{class:'acts'},el('a',{class:'btn main',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),saveBtn(i,e.date)))));
+    el('div',{class:'acts'},el('a',{class:'btn main',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),trans(i),saveBtn(i,e.date)))));
   g.append(el('article',{class:'thought'},el('p',{class:'kick',text:'מחשבה של המערכת, לא עובדה'}),el('h2',{text:e.thought.title}),el('p',{class:'sum',text:e.thought.text}),el('p',{class:'spark',text:e.thought.spark})));
   const t=el('textarea',{'aria-label':'רפלקציה יומית',placeholder:'מה הרעיון שהכי נגע בך היום?'}),msg=el('span',{role:'status'});t.value=lib.notes[e.date]||'';
   const bad=(e.feeds||[]).filter(f=>!f.ok).map(f=>f.name);
@@ -102,7 +104,7 @@ function library(){
   file.onchange=async()=>{try{const b=JSON.parse(await file.files[0].text());if(!Array.isArray(b.saved)||!b.notes)throw 0;const have=new Set(lib.saved.map(i=>i.url));lib.saved.push(...b.saved.filter(i=>i&&i.url&&!have.has(i.url)));lib.notes={...b.notes,...lib.notes};store();library()}catch{msg.textContent='הקובץ הזה הוא לא גיבוי של העיתון'}};
   const notes=Object.keys(lib.notes).sort().reverse();
   main.replaceChildren(el('div',{class:'meters'},...[['סקרנות',c(['serendipity','adjacent'])],['יצירתיות',c(['connection'])],['חקירה',c(['journey','user_field'])]].map(([a,b])=>el('div',{},el('b',{text:b}),a))),
-    ...(lib.saved.length?lib.saved.map(i=>el('div',{class:'row'},el('h3',{text:i.title}),el('p',{text:i.summary}),el('p',{class:'src',text:`${i.source} · ${nice(i.date)}`}),el('div',{class:'acts'},el('a',{class:'btn',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),el('button',{text:'להסיר',onclick:()=>{lib.saved=lib.saved.filter(x=>x.url!==i.url);store();library()}})))):[el('div',{class:'state'},el('h2',{text:'הספרייה עוד ריקה'}),el('p',{text:'כתבה ששומרים מתוך גיליון מופיעה כאן.'}))]),
+    ...(lib.saved.length?lib.saved.map(i=>el('div',{class:'row'},el('h3',{text:i.title}),el('p',{text:i.summary}),el('p',{class:'src',text:`${i.source} · ${nice(i.date)}`}),el('div',{class:'acts'},el('a',{class:'btn',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),trans(i),el('button',{text:'להסיר',onclick:()=>{lib.saved=lib.saved.filter(x=>x.url!==i.url);store();library()}})))):[el('div',{class:'state'},el('h2',{text:'הספרייה עוד ריקה'}),el('p',{text:'כתבה ששומרים מתוך גיליון מופיעה כאן.'}))]),
     notes.length?el('section',{class:'box'},el('h2',{text:'רפלקציות'}),...notes.map(d=>el('div',{class:'row'},el('p',{class:'src',text:nice(d)}),el('p',{text:lib.notes[d]})))):null||'',
     el('section',{class:'box'},el('p',{text:'הספרייה נשמרת במכשיר הזה בלבד. גיבוי מעביר אותה בין הטלפון למחשב.'}),el('div',{class:'acts'},el('button',{text:'גיבוי',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(lib)],{type:'application/json'})),download:`nfcm-${new Date().toLocaleDateString('sv')}.json`});a.click()}}),el('button',{text:'שחזור',onclick:()=>file.click()}),file),msg));
 }
