@@ -1,0 +1,33 @@
+name: NFCM
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      interest:
+        description: "מה מעניין אותך היום? (אפשר להשאיר ריק)"
+        required: false
+permissions:
+  contents: write
+concurrency: nfcm
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Get the files
+        env:
+          TOKEN: ${{ github.token }}
+        run: git clone --depth 1 "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY" .
+      - name: Make the edition
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INTEREST: ${{ inputs.interest }}
+          EVENT: ${{ github.event_name }}
+        run: python3 build.py
+      - name: Save it
+        run: |
+          git config user.name "NFCM"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || (git commit -m "edition" && git pull --rebase && git push)
