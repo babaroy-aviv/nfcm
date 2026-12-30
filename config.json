@@ -1,0 +1,19 @@
+{
+  "profile": "רועי, ישראל. אוהב: רוק של שנות ה־90 (Nirvana, Pearl Jam, Metallica) ורוק ישראלי (ברי סחרוף, מאיר אריאל, שלום חנוך); מנגן בס, מתחיל לנגן בפנטאם (handpan) ומתחיל להפיק מוזיקה באבלטון; קולנוע נואר ודרמה (ביג לבובסקי, True Detective, קיל ביל); ספרים של הרלן קובן, סטיבן קינג וברנדון סנדרסון; הרעיונות של נבאל רביקנט ואדם גרנט; חינוך ויזמות; אנתרופולוגיה; שחמט. סגנון קריאה: תכליתי, קצר, מפתיע, זוויות חדשות.",
+  "models": ["gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite"],
+  "feeds": [
+    {"name": "אלכסון", "url": "https://alaxon.co.il/feed/"},
+    {"name": "No Treble", "url": "https://www.notreble.com/feed/"},
+    {"name": "Stereogum", "url": "https://www.stereogum.com/feed/"},
+    {"name": "Synthtopia", "url": "https://www.synthtopia.com/feed/"},
+    {"name": "Little White Lies", "url": "https://lwlies.com/feed"},
+    {"name": "CrimeReads", "url": "https://crimereads.com/feed/"},
+    {"name": "Reactor", "url": "https://reactormag.com/feed/"},
+    {"name": "The Hechinger Report", "url": "https://hechingerreport.org/feed/"},
+    {"name": "Aeon", "url": "https://aeon.co/feed.rss"},
+    {"name": "The Marginalian", "url": "https://www.themarginalian.org/feed/"},
+    {"name": "Quanta", "url": "https://www.quantamagazine.org/feed/"},
+    {"name": "Open Culture", "url": "https://www.openculture.com/feed"},
+    {"name": "Atlas Obscura", "url": "https://www.atlasobscura.com/feeds/latest"}
+  ]
+}

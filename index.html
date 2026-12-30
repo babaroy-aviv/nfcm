@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFCM, העיתון האחר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#8a5a36,#1c120c);--paper:light-dark(#fbf5ea,#2a1d15);--ink:light-dark(#241710,#f1e6d4);--mute:light-dark(#735a45,#bda78f);--rule:light-dark(#cbb594,#5a4231);--red:light-dark(#a33b2a,#e8917f);--tint:light-dark(#f1e5cf,#38271c)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.6 Heebo,system-ui,sans-serif}
+.paper{max-width:1040px;margin:clamp(0px,3vw,36px) auto;background:var(--paper);padding:clamp(18px,4vw,48px);box-shadow:0 14px 40px rgba(0,0,0,.35);min-height:100vh}
+h1,h2,h3{font-family:"Frank Ruhl Libre",serif;margin:0;text-wrap:balance;line-height:1.15}
+.mast{text-align:center;border-bottom:4px double var(--ink);padding-bottom:14px}
+.mast h1{font-size:clamp(46px,10vw,92px);font-weight:900;line-height:1}
+.mast p{margin:6px 0 0;color:var(--mute)}
+nav{display:flex;justify-content:center;gap:4px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+button,.btn{font:500 16px/1.3 Heebo,sans-serif;min-height:48px;padding:10px 18px;border:1px solid var(--rule);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.btn:hover{background:var(--tint)}
+:focus-visible{outline:3px solid #c9a24a;outline-offset:2px}
+nav button{border:0;border-bottom:3px solid transparent;border-radius:0}
+nav button[aria-current=true]{border-color:var(--red);font-weight:700}
+.insight{font:500 clamp(20px,3vw,26px)/1.4 "Frank Ruhl Libre",serif;text-align:center;max-width:34ch;margin:28px auto;text-wrap:balance}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:44px}
+article{padding:24px 0;border-top:1px solid var(--rule)}
+.lead{grid-column:1/-1;border-top:0;padding-top:0}
+.kick{color:var(--red);font-weight:700;font-size:15px;margin:0 0 6px}
+.kick span{color:var(--mute);font-weight:400}
+h2{font-size:27px;font-weight:700}
+.lead h2{font-size:clamp(32px,5.4vw,52px);font-weight:900}
+.lead .sum{font-size:20px;max-width:62ch}
+.sum{margin:10px 0}
+.spark{font:500 19px/1.4 "Frank Ruhl Libre",serif;margin:12px 0}
+.src{color:var(--mute);font-size:15px;margin:0 0 12px}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.main{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.main:hover{background:var(--red);color:var(--paper)}
+.thought{grid-column:1/-1;background:var(--tint);padding:24px;margin-top:8px}
+textarea{width:100%;min-height:110px;font:inherit;padding:12px;background:transparent;color:inherit;border:1px solid var(--rule);border-radius:4px;margin:10px 0;resize:vertical}
+.box{border-top:4px double var(--ink);margin-top:32px;padding-top:22px}
+.row{padding:18px 0;border-bottom:1px solid var(--rule)}
+.row h3{font-size:21px}
+.row p{margin:4px 0 10px}
+.state{text-align:center;padding:48px 0;max-width:46ch;margin:auto}
+.state p{color:var(--mute)}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0}
+.meters b{font:700 34px/1 "Frank Ruhl Libre",serif;display:block}
+.foot{color:var(--mute);font-size:15px;margin-top:32px}
+.foot a{color:inherit}
+@media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}.lead .sum{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="paper">
+<header class="mast"><h1>העיתון האחר</h1><p id="date"></p></header>
+<nav aria-label="חלקי העיתון"><button data-v="paper">הגיליון</button><button data-v="lib">הספרייה שלי</button><button data-v="old">גיליונות קודמים</button></nav>
+<main id="main" aria-live="polite"></main>
+</div>
+<script>{
+const KIND={user_field:'בלב העניין',adjacent:'גילוי קרוב',connection:'חיבור',journey:'מסלול רעיוני',serendipity:'הפתעה'};
+const $=s=>document.querySelector(s),main=$('#main');
+const el=(t,a={},...k)=>{const e=document.createElement(t);for(const x in a)x.startsWith('on')?e[x]=a[x]:x==='text'?e.textContent=a[x]:a[x]!=null&&e.setAttribute(x,a[x]);e.append(...k.filter(Boolean));return e};
+// הגיליונות נקראים ישר מהריפו, כי GitHub Pages לא מתעדכן אחרי משימה אוטומטית
+const user=location.hostname.split('.')[0],repo=location.pathname.split('/')[1]||'nfcm',onPages=/\.github\.io$/.test(location.hostname);
+const base=onPages?`https://raw.githubusercontent.com/${user}/${repo}/HEAD/data/`:'data/',run=`https://github.com/${onPages?user:'babaroy-aviv'}/${onPages?repo:'nfcm'}/actions/workflows/daily.yml`;
+const get=async f=>{const r=await fetch(base+f+'?t='+Math.floor(Date.now()/6e4));if(r.status===404)return null;if(!r.ok)throw r.status;return r.json()};
+const KEY='nfcm:lib';let lib={saved:[],notes:{}};try{lib={...lib,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(lib));return true}catch{return false}};
+const nice=d=>new Date(d+'T12:00').toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const omer=d=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long'}).formatToParts(new Date(d+'T12:00')).map(x=>[x.type,x.value])),n=+p.day,k=p.month==='Nisan'?n-15:p.month==='Iyar'?n+15:p.month==='Sivan'?n+44:0;
+  if(k<1||k>49)return'';const m=['חסד','גבורה','תפארת','נצח','הוד','יסוד','מלכות'];return` · ${k} לעומר, ${m[(k-1)%7]} שב${m[Math.floor((k-1)/7)]}`};
+let days=null,view='paper',shown=null;
+const link=u=>/^https?:\/\//.test(u)?u:null;
+const saveBtn=(i,date)=>{const b=el('button',{});const draw=()=>b.textContent=lib.saved.some(x=>x.url===i.url)?'בספרייה, להסיר':'לשמור לספרייה';b.onclick=()=>{const n=lib.saved.findIndex(x=>x.url===i.url);n<0?lib.saved.unshift({...i,date}):lib.saved.splice(n,1);store();draw()};draw();return b};
+const state=(h,p,...k)=>main.replaceChildren(el('div',{class:'state'},el('h2',{text:h}),el('p',{text:p}),...k));
+const runBtn=t=>el('a',{class:'btn',href:run,target:'_blank',rel:'noopener',text:t});
+function paper(e){
+  $('#date').textContent=nice(e.date)+omer(e.date);
+  const g=el('div',{class:'grid'});
+  e.items.forEach((i,n)=>g.append(el('article',{class:n?null:'lead'},
+    el('p',{class:'kick'},KIND[i.type]||'',el('span',{text:' · '+i.domain})),el('h2',{text:i.title}),el('p',{class:'sum',text:i.summary}),el('p',{class:'spark',text:i.spark}),
+    el('p',{class:'src'},el('bdi',{text:i.source}),': ',el('bdi',{text:i.original})),
+    el('div',{class:'acts'},el('a',{class:'btn main',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),saveBtn(i,e.date)))));
+  g.append(el('article',{class:'thought'},el('p',{class:'kick',text:'מחשבה של המערכת, לא עובדה'}),el('h2',{text:e.thought.title}),el('p',{class:'sum',text:e.thought.text}),el('p',{class:'spark',text:e.thought.spark})));
+  const t=el('textarea',{'aria-label':'רפלקציה יומית',placeholder:'מה הרעיון שהכי נגע בך היום?'}),msg=el('span',{role:'status'});t.value=lib.notes[e.date]||'';
+  const bad=(e.feeds||[]).filter(f=>!f.ok).map(f=>f.name);
+  main.replaceChildren(el('p',{class:'insight',text:e.insight}),g,
+    el('section',{class:'box'},el('h2',{text:'רפלקציה'}),t,el('div',{class:'acts'},el('button',{text:'לשמור',onclick:()=>{t.value.trim()?lib.notes[e.date]=t.value.trim():delete lib.notes[e.date];msg.textContent=store()?'נשמר במכשיר הזה':'הדפדפן לא מאפשר לשמור'}}),msg)),
+    el('p',{class:'foot'},(e.interest?`הגיליון נבנה סביב: ${e.interest}. `:'')+'הסיכומים נכתבו על ידי Gemini מתוך תקציר הכתבה, ועלולים לטעות. ',el('a',{href:run,target:'_blank',rel:'noopener',text:'גיליון חדש לפי נושא'}),bad.length?` · היום לא נקראו: ${bad.join(', ')}`:''));
+}
+async function open(d){
+  view='paper';shown=d||null;tabs();state('רגע, פורשים את העיתון','');
+  try{days=days||await get('index.json')||[];d=d||days[0];
+    if(!d){$('#date').textContent=nice(new Date().toLocaleDateString('sv'));return state('עוד אין גיליון','מפעילים את הראשון ב־GitHub: Run workflow. אחרי כשתי דקות מרעננים את הדף.',runBtn('להפעיל גיליון ראשון'))}
+    const e=await get(d+'.json');if(view!=='paper')return;if(!e)throw 0;paper(e)
+  }catch{state('הגיליון לא נטען','ייתכן שאין חיבור לרשת, או ש־GitHub עמוס לרגע.',el('button',{text:'לנסות שוב',onclick:()=>{days=null;open(d)}}))}
+}
+function library(){
+  const c=t=>lib.saved.filter(i=>t.includes(i.type)).length,file=el('input',{type:'file',accept:'.json',hidden:''}),msg=el('p',{role:'status'});
+  file.onchange=async()=>{try{const b=JSON.parse(await file.files[0].text());if(!Array.isArray(b.saved)||!b.notes)throw 0;const have=new Set(lib.saved.map(i=>i.url));lib.saved.push(...b.saved.filter(i=>i&&i.url&&!have.has(i.url)));lib.notes={...b.notes,...lib.notes};store();library()}catch{msg.textContent='הקובץ הזה הוא לא גיבוי של העיתון'}};
+  const notes=Object.keys(lib.notes).sort().reverse();
+  main.replaceChildren(el('div',{class:'meters'},...[['סקרנות',c(['serendipity','adjacent'])],['יצירתיות',c(['connection'])],['חקירה',c(['journey','user_field'])]].map(([a,b])=>el('div',{},el('b',{text:b}),a))),
+    ...(lib.saved.length?lib.saved.map(i=>el('div',{class:'row'},el('h3',{text:i.title}),el('p',{text:i.summary}),el('p',{class:'src',text:`${i.source} · ${nice(i.date)}`}),el('div',{class:'acts'},el('a',{class:'btn',href:link(i.url),target:'_blank',rel:'noopener',text:'לקרוא במקור'}),el('button',{text:'להסיר',onclick:()=>{lib.saved=lib.saved.filter(x=>x.url!==i.url);store();library()}})))):[el('div',{class:'state'},el('h2',{text:'הספרייה עוד ריקה'}),el('p',{text:'כתבה ששומרים מתוך גיליון מופיעה כאן.'}))]),
+    notes.length?el('section',{class:'box'},el('h2',{text:'רפלקציות'}),...notes.map(d=>el('div',{class:'row'},el('p',{class:'src',text:nice(d)}),el('p',{text:lib.notes[d]})))):null||'',
+    el('section',{class:'box'},el('p',{text:'הספרייה נשמרת במכשיר הזה בלבד. גיבוי מעביר אותה בין הטלפון למחשב.'}),el('div',{class:'acts'},el('button',{text:'גיבוי',onclick:()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(lib)],{type:'application/json'})),download:`nfcm-${new Date().toLocaleDateString('sv')}.json`});a.click()}}),el('button',{text:'שחזור',onclick:()=>file.click()}),file),msg));
+}
+async function old(){state('רגע','');try{days=days||await get('index.json')||[];if(view!=='old')return;
+  days.length?main.replaceChildren(...days.map(d=>el('div',{class:'row'},el('button',{text:nice(d),onclick:()=>open(d)})))):state('עוד אין גיליונות קודמים','הראשון יופיע כאן אחרי שיופק.')}catch{state('הרשימה לא נטענה','כדאי לנסות שוב בעוד רגע.')}}
+const tabs=()=>document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;tabs();view==='paper'?open():view==='lib'?library():old()});
+open();
+}</script>
+</body>
+</html>
