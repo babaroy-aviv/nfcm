@@ -1,0 +1,118 @@
+{
+ "date": "2026-12-31",
+ "made": "2026-12-31T12:48+02:00",
+ "interest": "",
+ "insight": "לפעמים מה שנראה כמו התפרקות הוא רק מערכת חוקים שעדיין לא פענחנו.",
+ "items": [
+  {
+   "type": "user_field",
+   "title": "היופי המקפיא של הלילות האפלים ביותר",
+   "summary": "הבמאי רוברט אגרס מציג בסרטו החדש, וורוולף, חוויה קולנועית קודרת במיוחד העוסקת ברגעים האפלים ביותר של החיים. המבקר מציין כי הצילום המרהיב הופך את החשיכה המוחלטת והייאוש ליצירה מהפנטת שבה האור נבלע כמעט כליל.",
+   "spark": "מה גורם ליצירה אפלה וחסרת נחמה להרגיש מושכת ומספקת יותר מסיפור מנחם?",
+   "domain": "קולנוע ודרמה",
+   "source": "Reactor",
+   "original": "With Werwulf, Robert Eggers May Have Made The Best Film of 2026",
+   "url": "https://reactormag.com/movie-review-werwulf/"
+  },
+  {
+   "type": "adjacent",
+   "title": "המשחק שבו החוקים מומצאים תוך כדי תנועה",
+   "summary": "תחנת הטיוב מורנינגטון קרסנט הפכה לנושא של משחק רדיו היתולי ופופולרי ב-BBC שבו המשתתפים מכריזים על תחנות כדי לנצח. המשחק מתנהל ברצינות גמורה כאילו קיימת מערכת חוקים סבוכה, אף שבפועל אין שום חוקים וכל מהלך מומצא כדי להצחיק.",
+   "spark": "איך שחקנים מצליחים לייצר תחושת היגיון ואסטרטגיה בתוך משחק שחוקיו אינם קיימים?",
+   "domain": "תורת המשחקים",
+   "source": "Atlas Obscura",
+   "original": "Mornington Crescent Tube Station in London, England",
+   "url": "https://www.atlasobscura.com/places/mornington-crescent-tube-station-2"
+  },
+  {
+   "type": "connection",
+   "title": "כשתעלומת מתח פוגשת בניית עולמות פנטסטית",
+   "summary": "הכתבה סוקרת ספרי מתח ספקולטיביים המשלבים בין חקירה משטרתית לבין עולמות מדע בדיוני ופנטזיה, כמו סיפור שבו מתים מוקמים לתחייה ומתחרים על עבודות מזדמנות. הטקסט מחבר בין המבנה ההדוק של ספרות הבלשים לבין החופש היצירתי של בניית עולמות מורכבים.",
+   "spark": "האם חקירת פשע היא הדרך היעילה ביותר לחשוף לקורא את החוקים של עולם בדיוני חדש?",
+   "domain": "ספרות ז'אנרית",
+   "source": "CrimeReads",
+   "original": "The Best Books of 2026: Speculative Mysteries and Thrillers",
+   "url": "https://crimereads.com/the-best-books-of-2026-speculative-mysteries-and-thrillers/"
+  },
+  {
+   "type": "journey",
+   "title": "מה באמת הופך סיכון ללא-טיפשי?",
+   "summary": "בני אדם שוקלים סיכונים ללא הרף, החל מהחלטות יומיומיות פעוטות ועד מהלכים שמשנים את מסלול חייהם. הפילוסוף דנקן פריצ'רד מציג זווית ראייה חדשה להבנת מושג הסיכון ולהבחנה בין חוסר זהירות לבין לקיחת סיכון רציונלית.",
+   "spark": "מתי פעולה שנראית לאחרים כמו הימור עיוור היא למעשה המהלך המחושב ביותר האפשרי?",
+   "domain": "קבלת החלטות",
+   "source": "Aeon",
+   "original": "What is a non-foolish risk?",
+   "url": "https://aeon.co/essays/to-flourish-you-need-the-right-theory-of-risk"
+  },
+  {
+   "type": "serendipity",
+   "title": "האסטרואידים שמסתחררים מהר מדי מכדי להתקיים",
+   "summary": "לפי חוקי הפיזיקה המוכרים, אסטרואיד שמסתחרר סביב עצמו במהירות קיצונית אמור להתפרק ולהתפזר בחלל כמו בצק שנזרק מהר מדי. עם זאת, תצפיות אסטרונומיות חדשות זיהו עשרות אסטרואידים שמסתובבים במהירות חריגה כזו ועדיין שומרים על שלמותם המבנית.",
+   "spark": "איזה מנגנון לא ידוע מאפשר לגוף להישאר שלם תחת כוחות שמפרקים אותו מבפנים?",
+   "domain": "אסטרופיזיקה",
+   "source": "Quanta",
+   "original": "These Asteroids Are Spinning So Fast, They Should Self-Destruct. Why Don’t They?",
+   "url": "https://www.quantamagazine.org/these-asteroids-are-spinning-so-fast-they-should-self-destruct-why-dont-they-20261216/"
+  }
+ ],
+ "thought": {
+  "title": "הכוח הנסתר שמחזיק את המבנה",
+  "text": "בין אסטרואיד שלא מתפרק למרות סחרור קיצוני לבין משחק רדיו ששומר על היגיון פנימי ללא חוקים כתובים, נראה שסדר אינו תלוי תמיד בכללים גלויים. אולי היכולת לקחת סיכון נכון או לחבר בין ז'אנרים שונים נשענת על זיהוי המתח המדויק שבין שלד פנימי יציב לבין תנועה פרועה.",
+  "spark": "מהו הגורם הסמוי שמונע מהרעיונות הכי מורכבים שלך להתפזר?"
+ },
+ "model": "gemini-3.8-flash",
+ "feeds": [
+  {
+   "name": "אלכסון",
+   "ok": true
+  },
+  {
+   "name": "No Treble",
+   "ok": true
+  },
+  {
+   "name": "Stereogum",
+   "ok": true
+  },
+  {
+   "name": "Synthtopia",
+   "ok": true
+  },
+  {
+   "name": "Little White Lies",
+   "ok": false
+  },
+  {
+   "name": "CrimeReads",
+   "ok": true
+  },
+  {
+   "name": "Reactor",
+   "ok": true
+  },
+  {
+   "name": "The Hechinger Report",
+   "ok": true
+  },
+  {
+   "name": "Aeon",
+   "ok": true
+  },
+  {
+   "name": "The Marginalian",
+   "ok": true
+  },
+  {
+   "name": "Quanta",
+   "ok": true
+  },
+  {
+   "name": "Open Culture",
+   "ok": true
+  },
+  {
+   "name": "Atlas Obscura",
+   "ok": true
+  }
+ ]
+}
