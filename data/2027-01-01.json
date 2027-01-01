@@ -1,0 +1,118 @@
+{
+ "date": "2027-01-01",
+ "made": "2027-01-01T12:59+02:00",
+ "interest": "",
+ "insight": "החיבור בין מוזיקה, חשיבה אנושית ויצירה מראה שהעולם לא עובד לפי תבניות נוקשות.",
+ "items": [
+  {
+   "type": "user_field",
+   "title": "עשר גיטרות בס חדשות ומובילות לשנת 2026",
+   "summary": "הסקירה מציגה את עשר גיטרות הבס הפופולריות ביותר שהושקו השנה, החל מדגמים מיקרוטוניים כפולי צוואר ועד לדגמי חתימה המוקדשים לנגנים בולטים.",
+   "spark": "איך כלי נגינה חדש משנה את צורת הנגינה שלך?",
+   "domain": "מוזיקה",
+   "source": "No Treble",
+   "original": "Best of 2026: The 10 Most Popular New Bass Guitars",
+   "url": "https://www.notreble.com/buzz/2026/12/31/best-of-2026-the-10-most-popular-new-bass-guitars/"
+  },
+  {
+   "type": "adjacent",
+   "title": "מיפוי המוחות הדינמיים שלנו באמצעות מודלים",
+   "summary": "חוקרים מסבירים כיצד מודלים של כלל המוח מציעים קרטוגרפיה של הדפוסים היעילים והסוערים שמאפשרים רגש ומחשבה אנושית.",
+   "spark": "האם המחשבה שלנו ניתנת למיפוי מלא כמו מפת דרכים?",
+   "domain": "מדעי המוח",
+   "source": "Aeon",
+   "original": "Mapping our dynamic minds",
+   "url": "https://aeon.co/essays/how-whole-brain-models-map-our-turbulent-consciousness"
+  },
+  {
+   "type": "connection",
+   "title": "סינתטייזר מוּג הביא צواتים אלקטרוניים למיינסטרים",
+   "summary": "המוזיקאים מיקי דולנץ ופול ביבר שילבו צלילי מוג מודולריים באלבום של להקת המאנקיז משנת 1967. הכתבה חושפת את סיפורי ההקלטה והמסמכים המקוריים מאחורי היצירה.",
+   "spark": "מה קורה כשמכניסים טכנולוגיה חדשה לגמרי לתוך להקת רוק פופולרית?",
+   "domain": "הפקת מוזיקה",
+   "source": "Synthtopia",
+   "original": "The Monkees’ Moog Modular Synthesizer Brought Electronic Sounds To The Mainstream",
+   "url": "https://www.synthtopia.com/content/2026/12/31/the-monkees-moog-modular-synthesizer-brought-electronic-sounds-to-the-mainstream/"
+  },
+  {
+   "type": "journey",
+   "title": "בית הספר העתיק שבו לימד אריסטו התגלה ביוון",
+   "summary": "אתר ארכיאולוגי במקדוניה חושף את שרידי בית הספר שבו חינך אריסטו את אלכסנדר הגדול, כולל רצפת פסיפס עצמה ושלמה מהמאה הרביעית לפני הספירה.",
+   "spark": "איך מערכת יחסים בין מורה לתלמיד מעצבת את ההיסטוריה?",
+   "domain": "היסטוריה",
+   "source": "Open Culture",
+   "original": "The Ancient School Where Aristotle Taught Alexander the Great Has Been Unearthed in Greece",
+   "url": "https://www.openculture.com/2026/12/the-ancient-school-where-aristotle-taught-alexander-the-great-has-been-unearthed-in-greece.html"
+  },
+  {
+   "type": "serendipity",
+   "title": "מפלי קינדר דאונפול באנגליה",
+   "summary": "מסלול הטיולים בפיק דיסטריקט עובר דרך מפל שבו המים זורמים לעיתים קרובות כלפי מעלה בגלל רוחות חזקות הנושבות על הרמת.",
+   "spark": "מה קורה כשהטבע פועל בניגוד לכוח המשיכה המוכר?",
+   "domain": "גיאוגרפיה",
+   "source": "Atlas Obscura",
+   "original": "Kinder Downfall in High Peak, England",
+   "url": "https://www.atlasobscura.com/places/kinder-downfall"
+  }
+ ],
+ "thought": {
+  "title": "המתח בין תכנות לאינטואיציה",
+  "text": "החיבור בין הפקת צלילים אלקטרוניים, כלי נגינה חדשים ומבני חשיבה מראה שהיצירה נוצרת תמיד במפגש שבין סדר טכנולוגי לבין אינטואיציה פרועה.",
+  "spark": "האם הטכנולוגיה משרתת את הרגש או מגבילה אותו?"
+ },
+ "model": "gemini-3.5-flash-lite",
+ "feeds": [
+  {
+   "name": "אלכסון",
+   "ok": false
+  },
+  {
+   "name": "No Treble",
+   "ok": true
+  },
+  {
+   "name": "Stereogum",
+   "ok": true
+  },
+  {
+   "name": "Synthtopia",
+   "ok": true
+  },
+  {
+   "name": "Little White Lies",
+   "ok": false
+  },
+  {
+   "name": "CrimeReads",
+   "ok": true
+  },
+  {
+   "name": "Reactor",
+   "ok": true
+  },
+  {
+   "name": "The Hechinger Report",
+   "ok": true
+  },
+  {
+   "name": "Aeon",
+   "ok": true
+  },
+  {
+   "name": "The Marginalian",
+   "ok": true
+  },
+  {
+   "name": "Quanta",
+   "ok": true
+  },
+  {
+   "name": "Open Culture",
+   "ok": true
+  },
+  {
+   "name": "Atlas Obscura",
+   "ok": true
+  }
+ ]
+}
