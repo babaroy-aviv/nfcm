@@ -1,0 +1,118 @@
+{
+ "date": "2027-01-02",
+ "made": "2027-01-02T12:18+02:00",
+ "interest": "",
+ "insight": "מבט מחדש על צלילים, שפה וזמן יכול לחשוף עולמות שלמים שמסתתרים ממש מתחת לפני השטח.",
+ "items": [
+  {
+   "type": "user_field",
+   "title": "ההומנין שבמראה: הניאנדרטל כמראה אנושית",
+   "summary": "האדם הניאנדרטלי תופס מקום מרכזי בניסיון להבין את הגבול שבין טבע לתרבות. המאמר בוחן כיצד התפיסה המדעית והתרבותית של הניאנדרטל השתלבה בהגדרת הזהות של האדם המודרני.",
+   "spark": "מה הדרך שבה אנו תופסים מינים קדומים מלמדת על התפיסה העצמית שלנו?",
+   "domain": "אנתרופולוגיה",
+   "source": "Aeon",
+   "original": "The hominin in the mirror",
+   "url": "https://aeon.co/essays/what-the-science-and-fiction-of-neanderthals-says-about-us"
+  },
+  {
+   "type": "adjacent",
+   "title": "מועדון ההאזנה הוותיק ביפן שמקדש דממה",
+   "summary": "ביוקוהמה פועל מועדון ג'אז שנפתח בשנת 1933 ומשמש מקדש להאזנה מרוכזת לתקליטים. המבקרים יושבים מול רמקולים עוצמתיים ומקשיבים למוזיקה ללא שיחה או הסחות דעת.",
+   "spark": "איך משתנה האיכות של הצליל כאשר מנתקים אותו מכל הפעילויות שמסביב?",
+   "domain": "תרבות מוזיקה",
+   "source": "Atlas Obscura",
+   "original": "Chigusa Records Listening Room in Yokohama, Japan",
+   "url": "https://www.atlasobscura.com/places/chigusa-records-listening-room-music-chronicle-yokohama"
+  },
+  {
+   "type": "connection",
+   "title": "המשמעות של בדידות בספרות המתח היפנית",
+   "summary": "הניתוח בוחן את המילה היפנית היטורי לעומת המושג המערבי של בדידות דרך דמויות בספרות המתח. החיבור מראה כיצד השפה והמבנה התרבותי מעצבים את תחושת הזרות של דמויות בשולי החברה.",
+   "spark": "כיצד השפה שאנו מדברים בה משפיעה על חוויית הבידוד והעלילה של סיפור מתח?",
+   "domain": "ספרות ואנתרופולוגיה",
+   "source": "CrimeReads",
+   "original": "Hitori / Alone: The eternal solitude of the mixed race character in Japanese fiction",
+   "url": "https://crimereads.com/hitori-alone-the-eternal-solitude-of-the-mixed-race-character-in-japanese-fiction/"
+  },
+  {
+   "type": "journey",
+   "title": "הרשימה שתבנה את הציוויליזציה מחדש",
+   "summary": "העתידן סטיוארט ברנד מציע תפיסה של חשיבה לטווח ארוך במיוחד ומציג אוסף ספרים שמטרתו לשמר את הידע האנושי החיוני. הרעיון מזמין אותנו לפעול מתוך אחריות לדורות שמעבר לאופק הקרוב.",
+   "spark": "אילו יסודות מתוך התרבות הנוכחית שווים שימור עבור חברה שתקום עוד אלף שנה?",
+   "domain": "חשיבה לטווח ארוך",
+   "source": "Open Culture",
+   "original": "Stewart Brand’s List of 76 Books for Rebuilding Civilization",
+   "url": "https://www.openculture.com/2027/01/stewart-brands-list-76-books-for-rebuilding-civilization.html"
+  },
+  {
+   "type": "serendipity",
+   "title": "הפתרון הגיאומטרי שהסעיר את עולם המתמטיקה",
+   "summary": "חוקרים הצליחו להוכיח את השערת קקיה בתלת-ממד, בעיה גיאומטרית מורכבת שהייתה בלתי פתורה במשך עשרות שנים. ההישג נחשב לתגלית נדירה שמשנה את חקר החלל המתמטי.",
+   "spark": "מה מאפשר לפתע לפרוץ דרך במחשבה בבעיה שנשארה תקועה במשך דורות?",
+   "domain": "מתמטיקה תיאורטית",
+   "source": "Quanta",
+   "original": "The Year Mathematics Changed Forever",
+   "url": "https://www.quantamagazine.org/the-year-mathematics-changed-forever-20261223/"
+  }
+ ],
+ "thought": {
+  "title": "המסגרת שמגדירה את הפוקוס",
+  "text": "החיבור בין תרבות ההאזנה בדממה ביפן לבין חשיבה לטווח של אלפי שנים מראה עד כמה הפוקוס שלנו מעצב את התפיסה. כשאנחנו משנים את קנה המידה – בזמן, בשפה או בצליל – התובנות על הזהות שלנו משתנות לחלוטין.",
+  "spark": "איזה שינוי קטן בקנה המידה של היומיום שלך יכול לחשוף זווית ראייה חדשה?"
+ },
+ "model": "gemini-3.6-flash",
+ "feeds": [
+  {
+   "name": "אלכסון",
+   "ok": true
+  },
+  {
+   "name": "No Treble",
+   "ok": true
+  },
+  {
+   "name": "Stereogum",
+   "ok": true
+  },
+  {
+   "name": "Synthtopia",
+   "ok": true
+  },
+  {
+   "name": "Little White Lies",
+   "ok": false
+  },
+  {
+   "name": "CrimeReads",
+   "ok": true
+  },
+  {
+   "name": "Reactor",
+   "ok": true
+  },
+  {
+   "name": "The Hechinger Report",
+   "ok": true
+  },
+  {
+   "name": "Aeon",
+   "ok": true
+  },
+  {
+   "name": "The Marginalian",
+   "ok": true
+  },
+  {
+   "name": "Quanta",
+   "ok": true
+  },
+  {
+   "name": "Open Culture",
+   "ok": true
+  },
+  {
+   "name": "Atlas Obscura",
+   "ok": true
+  }
+ ]
+}
